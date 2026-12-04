@@ -1,0 +1,17 @@
+/.venv/
+/.build/
+/build/
+/dist/
+/output/
+__pycache__/
+*.py[cod]
+/.env
+/models/*
+!/models/README.md
+/portraits/*
+!/portraits/README.md
+/assets/face_landmarker.task
+/assets/*.download
+/peng_live.py
+/启动彭于晏实时预览.cmd
+/启动张元英实时预览.cmd

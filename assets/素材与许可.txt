@@ -1,0 +1,19 @@
+内置源照片 source.jpg 和驱动画面 sample.jpg 均由 OpenAI 内置 imagegen 生成，为虚构人物。
+
+sample.jpg 取自第一张生成图的右半幅，source.jpg 是后续生成的一张单独肖像。
+backup.mp4 使用两张内置图，由 prepare_demo.py 通过 Demo 的同一合成算法渲染，
+其中人物运动为静态肖像的小幅平移和缩放，没有真人录像或合成语音。
+
+face_landmarker.task 来自 Google MediaPipe Face Landmarker 的 float16 v1。
+https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+MediaPipe 代码及 FaceMesh V2 模型卡采用 Apache 2.0，附该许可文本。
+https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE
+https://storage.googleapis.com/mediapipe-assets/Model%20Card%20MediaPipe%20Face%20Mesh%20V2.pdf
+
+Windows 便携版本的 Python、NumPy、OpenCV、Pillow、MediaPipe 等第三方软件许可见 licenses 文件夹。
+
+内置 imagegen 的最终生成指令
+
+sample.jpg 所属双人图：Create a 3:2 landscape, two-panel image of two separately photographed, entirely fictional adult East Asian men for a classroom computer vision face-swap demo. Exactly one adult man per equal half, straight clean split exactly in the middle, no borders or text. Left is a fictional man in his late 20s, black short swept fringe above eyebrows, oval face, slightly wide almond eyes, softly arched brows, narrow jaw, neutral closed lips, dark olive crewneck. Right is a clearly different fictional adult man in his late 30s, buzzed black hair, broad jaw and straight thick brows, slight closed-mouth smile and a blue crewneck, head and eyes facing directly forward. Both are front-facing straight centered symmetrical head-and-upper-chest photos, with enough headroom and full chin and forehead shown, evenly lit with a webcam-like soft front key light, realistic unretouched skin, no glasses, no facial hair, no accessories, subtle warm gray studio backdrops, no compositional tilt, no celebrities, no reference to real people. Ensure face about 45% of each panel width and roughly 55% of the image height. Output will be cropped exactly in two equal halves for independent image use.
+
+source.jpg：One portrait-oriented realistic head-and-upper-chest studio photo of a fictional East Asian adult man, about 28, for the source photograph of a face swapping demo. Face distinctly narrow and oval with defined narrow jaw, slightly angular and gracefully arched eyebrows, small straight nose, medium full lips relaxed closed, no glasses, no beard. Hair slicked fully back, temples and entire forehead plainly visible, a high clear hairline, absolutely no bangs or loose locks on his forehead. Frontal symmetric framing and frontal soft even light, looking straight into the camera, full head and chin visible with about 10 percent headroom. Face occupies 55 percent of photo width, dark olive plain crew neck, warm gray background. A single fictional person with no celebrity likeness. No lettering, no panel, no border.

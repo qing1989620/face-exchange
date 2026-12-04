@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实时摄像头换脸调研</title>
+<style>
+  @page { size: A4; margin: 18mm 19mm; }
+  * { box-sizing: border-box; }
+  html { color: #182b32; font: 11pt/1.66 "Microsoft YaHei", "PingFang SC", sans-serif; print-color-adjust: exact; }
+  body { margin: 0 auto; max-width: 172mm; }
+  header { border-top: 3px solid #17685c; padding-top: 4mm; }
+  .meta { color: #33675e; font-size: 9.5pt; }
+  h1 { font-size: 28pt; line-height: 1.2; letter-spacing: -.045em; margin: 3mm 0 4mm; }
+  .overview { margin: 0 0 6mm; padding: 3mm 4mm; background: #e9f4f0; border-left: 3px solid #278575; }
+  section + section { margin-top: 5mm; padding-top: 4mm; border-top: 1px solid #c0d4cf; }
+  h2 { font-size: 14pt; color: #12493f; margin: 0 0 2mm; }
+  p { margin: 1.7mm 0; }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 3mm 0; }
+  dl > div { background: #f1f6f5; border: 1px solid #d1e2df; padding: 2.7mm 3.5mm; }
+  dt { color: #3b5b60; font-size: 9.6pt; }
+  dd { margin: 0; color: #16483f; font-size: 19pt; line-height: 1.38; font-weight: 700; }
+  aside { margin-top: 5mm; padding: 2.8mm 3.6mm; background: #f1f6f5; }
+  aside p { margin: 0; }
+  .sources { margin-top: 5mm; padding-top: 2.5mm; border-top: 1px solid #c0d4cf; color: #4c6669; font-size: 8.8pt; }
+  a { color: #14695b; text-underline-offset: 1.1px; }
+  @media screen { body { padding: 7mm; } }
+</style>
+</head>
+<body>
+  <header>
+    <div class="meta">讲座技术调研　·　2026 年 12 月 4 日</div>
+    <h1>实时摄像头换脸调研</h1>
+    <p class="overview"><strong>有开源方案，可离线部署。RTX 4050 6 GB 足够做单人实时换脸演示。</strong></p>
+  </header>
+  <section>
+    <h2>1. 有开源方案吗？一定要用在线平台吗？</h2>
+    <p><strong>可以全程在本地运行。</strong>老师发来的工具是 <strong>Deep Live Cam 2.7.5 Ultimate</strong>，它的标准摄像头换脸模式在本机处理，安装包从官网获取。GitHub 上另有采用 AGPL-3.0 的源码版，可以自行部署。</p>
+    <p><strong>源码和模型分开授权。</strong>例如 INSwapper 权重用于非商业研究。使用真人素材公开展示前，需要确认肖像授权和所用模型的条款。</p>
+  </section>
+  <section>
+    <h2>2. 要多强的算力？这台电脑能实时吗？</h2>
+    <p><strong>这台电脑的算力够做单人实时演示。</strong>实测配置为 Ryzen 7 7735H、RTX 4050 Laptop GPU（6 GB 显存）。使用 INSwapper + CUDA，在 640 × 480 下测试。</p>
+    <dl>
+      <div><dt>样片换脸处理速度</dt><dd>27.5 FPS</dd></div>
+      <div><dt>实体摄像头实际送帧</dt><dd>14–15 FPS</dd></div>
+    </dl>
+    <p><strong>当前预览帧率主要受摄像头限制。</strong>若要达到 24–30 FPS，先改善照明并确认摄像头能稳定输出 30 FPS，再复测整条链路。以上数字来自本机 Demo，Ultimate 版需另行实测。</p>
+  </section>
+  <aside aria-label="讲座演示">
+    <p><strong>讲座演示</strong>　Demo 启动后打开本机摄像头，检测到正脸便自动换脸。现场摄像头有问题时，可直接播放 12 秒备用片。</p>
+  </aside>
+  <p class="sources">核对资料　<a href="https://github.com/hacksider/Deep-Live-Cam/releases/tag/2.7.5-Ultimate">2.7.5 官方发布</a>　·　<a href="https://deeplivecam.net/index.php/quickstart">官方版本对照</a>　·　<a href="https://github.com/hacksider/Deep-Live-Cam/blob/main/LICENSE">源码许可</a>　·　<a href="https://docs.facefusion.io/introduction/licenses">模型许可</a></p>
+</body>
+</html>
