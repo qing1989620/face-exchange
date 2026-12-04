@@ -10,8 +10,11 @@ __pycache__/
 !/models/README.md
 /portraits/*
 !/portraits/README.md
-/assets/face_landmarker.task
-/assets/*.download
+/assets/*
+!/assets/backup.mp4
+!/assets/sample.jpg
+!/assets/source.jpg
+!/assets/素材与许可.txt
 /peng_live.py
 /启动彭于晏实时预览.cmd
 /启动张元英实时预览.cmd

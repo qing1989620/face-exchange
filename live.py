@@ -48,7 +48,8 @@ class LiveApp(App):
         self.profile_name = profile
         self.pending_gpu = None
         self.executor = None
-        self.profile_picker = ttk.Combobox(self.controls, values=tuple(self.profiles), state='readonly')
+        self.profile_picker = ttk.Combobox(self.controls, values=tuple(self.profiles), state='readonly',
+                                           postcommand=self.refresh_profiles)
         self.profile_picker.set(profile)
         self.profile_picker.pack(fill='x', pady=(2, 4), before=self.reset_button)
         self.reset_button.pack_forget()
@@ -57,9 +58,14 @@ class LiveApp(App):
         self.update_source(references, profile)
         window.after(150, lambda: self.start('camera'))
 
+    def refresh_profiles(self):
+        self.profiles = local_portraits()
+        self.profile_picker.configure(values=tuple(self.profiles))
+
     def select_profile(self, _event):
         name = self.profile_picker.get()
-        if self.activate(self.profiles[name], name):
+        references = self.profiles.get(name)
+        if references and self.activate(references, name):
             self.window.focus_set()
         else:
             self.profile_picker.set(self.profile_name)
